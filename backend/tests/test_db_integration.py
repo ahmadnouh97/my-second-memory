@@ -5,6 +5,7 @@ Vectors are hand-made, so no embedding provider is involved.
 """
 import asyncio
 import os
+import random
 import uuid
 
 import pytest
@@ -78,9 +79,47 @@ def test_chunk_retrieval_filters_ownership_and_cascade(monkeypatch):
         engine = create_async_engine(URL)
         try:
             async with AsyncSession(engine, expire_on_commit=False) as db:
-                # Make pgvector's item index exact for this tiny table.
-                await db.execute(text("SET enable_indexscan = off"))
                 await scenario(db, monkeypatch)
+        finally:
+            await engine.dispose()
+
+    asyncio.run(run())
+
+
+def test_vector_search_returns_all_of_a_users_items():
+    rng = random.Random(1)
+
+    def embedding():
+        return [rng.gauss(0, 1) for _ in range(768)]
+
+    async def run():
+        engine = create_async_engine(URL)
+        try:
+            async with AsyncSession(engine, expire_on_commit=False) as db:
+                repo = ItemRepository(db)
+                users = [User(email=f"{uuid.uuid4()}@example.com", password_hash="x") for _ in range(2)]
+                db.add_all(users)
+                await db.commit()
+                ids = [user.id for user in users]
+                saved = {user_id: set() for user_id in ids}
+                for user_id in ids:
+                    for n in range(16):
+                        data = ItemCreate(url=f"https://example.com/{n}", title=str(n), content_type="other")
+                        item = await repo.create(data, embedding=embedding(), user_id=user_id)
+                        saved[user_id].add(item.id)
+
+                # A tiny table gets an exact scan anyway. Push the planner towards an
+                # index on the vector column, as it can choose on a larger library.
+                for setting in ("enable_seqscan", "enable_bitmapscan", "enable_sort"):
+                    await db.execute(text(f"SET {setting} = off"))
+                try:
+                    for user_id in ids:
+                        found = await repo.vector_search(embedding(), user_id)
+                        assert {item.id for item, _ in found} == saved[user_id]
+                finally:
+                    await db.rollback()
+                    await db.execute(delete(User).where(User.id.in_(ids)))
+                    await db.commit()
         finally:
             await engine.dispose()
 

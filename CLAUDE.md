@@ -106,7 +106,7 @@ Layered architecture: **Router → Service → Repository → DB**
 One table:
 
 `items` with:
-- `embedding VECTOR(768)` — ivfflat cosine index
+- `embedding VECTOR(768)` — no vector index; cosine search is an exact scan of the owner's rows
 - `fts_vector TSVECTOR` — generated always from `title + summary + content`, GIN index
 - `tags TEXT[]` — GIN index, queried with `.overlap()`
 - `updated_at` auto-updated via a PostgreSQL trigger
