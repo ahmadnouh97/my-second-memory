@@ -16,11 +16,22 @@ class Settings(BaseSettings):
     registration_enabled: bool = True
     registration_allowed_emails: str = ""
     bcrypt_rounds: int = 12
+    # Article chunking, in characters. Changing these needs a re-index:
+    # python scripts/backfill_chunks.py --rebuild
+    chunk_size: int = 1000
+    chunk_overlap: int = 150
 
     @model_validator(mode="after")
     def check_production_secret(self) -> "Settings":
         if self.app_env == "production" and self.jwt_secret == "change-me-in-production":
             raise ValueError("JWT_SECRET must be set to a secure value in production")
+        return self
+
+    @model_validator(mode="after")
+    def check_chunking(self) -> "Settings":
+        # The upper bound keeps a chunk under the embedding model's input limit.
+        if not 100 <= self.chunk_size <= 6000 or not 0 <= self.chunk_overlap <= self.chunk_size // 2:
+            raise ValueError("CHUNK_SIZE must be 100-6000 and CHUNK_OVERLAP at most half of it")
         return self
 
     @property

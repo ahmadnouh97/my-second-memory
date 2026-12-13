@@ -5,6 +5,7 @@ from sqlalchemy import and_, delete, func, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.item import Item
+from app.models.item_chunk import ItemChunk
 from app.schemas.item import ItemCreate, ItemUpdate
 
 
@@ -12,7 +13,13 @@ class ItemRepository:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def create(self, data: ItemCreate, embedding: list[float] | None, user_id: uuid.UUID) -> Item:
+    async def create(
+        self,
+        data: ItemCreate,
+        embedding: list[float] | None,
+        user_id: uuid.UUID,
+        chunks: list[ItemChunk] | None = None,
+    ) -> Item:
         item = Item(
             user_id=user_id,
             url=data.url,
@@ -26,9 +33,24 @@ class ItemRepository:
             embedding=embedding,
         )
         self.db.add(item)
+        if chunks:
+            await self.db.flush()  # assigns item.id; same transaction
+            self._add_chunks(item.id, chunks)
         await self.db.commit()
         await self.db.refresh(item)
         return item
+
+    def _add_chunks(self, item_id: uuid.UUID, chunks: list[ItemChunk]) -> None:
+        for chunk in chunks:
+            chunk.item_id = item_id
+        self.db.add_all(chunks)
+
+    async def replace_chunks(self, item_id: uuid.UUID, user_id: uuid.UUID, chunks: list[ItemChunk]) -> None:
+        if not await self.get_by_id(item_id, user_id):
+            return
+        await self.db.execute(delete(ItemChunk).where(ItemChunk.item_id == item_id))
+        self._add_chunks(item_id, chunks)
+        await self.db.commit()
 
     async def get_by_id(self, item_id: uuid.UUID, user_id: uuid.UUID) -> Item | None:
         result = await self.db.execute(
@@ -130,6 +152,27 @@ class ItemRepository:
             select(Item, (1 - distance).label("score"))
             .where(*conditions)
             .order_by(distance)
+            .limit(limit)
+        )
+        return result.all()
+
+    async def chunk_vector_search(
+        self, embedding: list[float], user_id: uuid.UUID, limit: int = 20,
+        tags: list[str] | None = None, content_type: str | None = None,
+    ) -> list[tuple[Item, float]]:
+        """Items ranked by their closest chunk. One row per item."""
+        conditions = [Item.user_id == user_id]
+        if tags:
+            conditions.append(Item.tags.overlap(tags))
+        if content_type:
+            conditions.append(Item.content_type == content_type)
+        best = func.min(ItemChunk.embedding.cosine_distance(embedding))
+        result = await self.db.execute(
+            select(Item, (1 - best).label("score"))
+            .join(ItemChunk, ItemChunk.item_id == Item.id)
+            .where(*conditions)
+            .group_by(Item.id)
+            .order_by(best, Item.id)
             .limit(limit)
         )
         return result.all()

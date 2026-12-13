@@ -1,0 +1,42 @@
+{
+  "description": "Labeled queries over README files of libraries pinned in backend/uv.lock. Labels were written by hand (by an AI assistant) from the README text. 'evidence' is a verbatim string from the passage that answers the query.",
+  "max_chars_per_document": 12000,
+  "documents": [
+    "python-dotenv", "email-validator", "fastapi", "dataclasses-json", "httpcore", "courlan", "groq", "langgraph",
+    "pgvector", "httpx-sse", "orjson", "charset-normalizer", "trafilatura", "google-genai", "htmldate", "annotated-types"
+  ],
+  "queries": [
+    {"id": "env-disable", "query": "How can I stop third-party code from reading my .env file in production?", "relevant": "python-dotenv", "evidence": "PYTHON_DOTENV_DISABLED=1"},
+    {"id": "env-no-mutate", "query": "Get the values from a config file as a dictionary without changing the process environment", "relevant": "python-dotenv", "evidence": "except it doesn't touch the environment"},
+    {"id": "env-precedence", "query": "Which wins when a variable is defined both in the file and in the shell, and override is off?", "relevant": "python-dotenv", "evidence": "With `load_dotenv(override=False)`, the value of a variable"},
+    {"id": "env-bare-key", "query": "What value do I get for a key that has no equals sign?", "relevant": "python-dotenv", "evidence": "A variable can have no value"},
+    {"id": "email-login", "query": "Should I run DNS checks on an address when someone signs in?", "relevant": "email-validator", "evidence": "pass `False` when performing validation for login pages"},
+    {"id": "email-timeout", "query": "Default DNS lookup timeout and how to reuse cached lookups", "relevant": "email-validator", "evidence": "the default is 15 seconds"},
+    {"id": "email-test-domains", "query": "Allowing @myname.test addresses in a test suite", "relevant": "email-validator", "evidence": "Add `test_environment=True`"},
+    {"id": "email-store", "query": "Which form of a user's address should go into the database?", "relevant": "email-validator", "evidence": "put the normalized form in your database"},
+    {"id": "api-cli-sibling", "query": "Is there a sister project for building terminal applications in the same style?", "relevant": "fastapi", "evidence": "FastAPI's little sibling"},
+    {"id": "api-foundations", "query": "Which two libraries does the web framework build on for web parts and data parts?", "relevant": "fastapi", "evidence": "stands on the shoulders of giants"},
+    {"id": "dc-unknown-fields", "query": "Raise an error when the incoming JSON has keys my class does not declare", "relevant": "dataclasses-json", "evidence": "Undefined.RAISE"},
+    {"id": "dc-optional", "query": "Make a missing optional field decode as None even though it has no default", "relevant": "dataclasses-json", "evidence": "infer_missing"},
+    {"id": "dc-datetime", "query": "What number format are timestamps written in, and which timezone is assumed for naive values?", "relevant": "dataclasses-json", "evidence": "objects are encoded to `float`"},
+    {"id": "dc-rename", "query": "Serialize an attribute under a different key name", "relevant": "dataclasses-json", "evidence": "overriddenGivenName"},
+    {"id": "hc-redirects", "query": "Which low-level request library deliberately leaves redirects and cookies to the caller?", "relevant": "httpcore", "evidence": "does not handle redirects"},
+    {"id": "hc-pin", "query": "What version range should I pin to avoid breaking changes in the connection pool package?", "relevant": "httpcore", "evidence": "pip install 'httpcore==1.*'"},
+    {"id": "hc-async-optional", "query": "Since which release is asyncio support an optional extra rather than installed by default?", "relevant": "httpcore", "evidence": "From version 1.0 our async support is now optional"},
+    {"id": "url-tracking", "query": "Strip utm tracking parameters and fragments from a link", "relevant": "courlan", "evidence": "tracker removal"},
+    {"id": "url-sample", "query": "Pick a limited number of addresses per website from a big list", "relevant": "courlan", "evidence": "sample_urls(my_urls, 10)"},
+    {"id": "url-robots-delay", "query": "Where does a crawler get how long to wait between requests to one host?", "relevant": "courlan", "evidence": "Return the delay as extracted from robots.txt"},
+    {"id": "url-cache-reset", "query": "Free the memory used by the URL parsing cache", "relevant": "courlan", "evidence": "clear_caches()"},
+    {"id": "llm-retries", "query": "How many times are failed calls retried automatically and for which status codes?", "relevant": "groq", "evidence": "automatically retried 2 times by default"},
+    {"id": "llm-timeout", "query": "What is the default request timeout of the chat completion client?", "relevant": "groq", "evidence": "requests time out after 1 minute"},
+    {"id": "llm-null", "query": "Tell apart a response field that was null from one that was absent", "relevant": "groq", "evidence": "model_fields_set"},
+    {"id": "llm-log", "query": "Turn on verbose logging for the inference SDK with an environment variable", "relevant": "groq", "evidence": "GROQ_LOG"},
+    {"id": "graph-memory", "query": "How does an agent remember an earlier turn of the same conversation?", "relevant": "langgraph", "evidence": "the conversation context is retained via the saved state"},
+    {"id": "graph-double-text", "query": "What happens if a person sends a second message before the assistant has replied?", "relevant": "langgraph", "evidence": "two messages from the user before the agent can respond"},
+    {"id": "vec-distances", "query": "Which distance functions can I order by besides Euclidean in the Django integration?", "relevant": "pgvector", "evidence": "Also supports `MaxInnerProduct`"},
+    {"id": "vec-pool", "query": "Register the vector type for every connection in an async pool", "relevant": "pgvector", "evidence": "create_pool(..., init=init)"},
+    {"id": "sse-reconnect", "query": "Resume an event stream where it left off after the connection drops", "relevant": "httpx-sse", "evidence": "Last-Event-ID"},
+    {"id": "sse-content-type", "query": "What error is raised if the server does not answer with an event-stream content type?", "relevant": "httpx-sse", "evidence": "this will raise an [`SSEError`]"},
+    {"id": "sse-test-app", "query": "Test a streaming endpoint in process without starting a server", "relevant": "httpx-sse", "evidence": "httpx.ASGITransport(app)"}
+  ]
+}

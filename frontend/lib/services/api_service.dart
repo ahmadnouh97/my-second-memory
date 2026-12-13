@@ -145,6 +145,7 @@ class ApiService {
     required ContentType contentType,
     required List<String> tags,
     String? thumbnailUrl,
+    String? content,
   }) async {
     final json = await _post('/api/items', {
       'url': url,
@@ -153,6 +154,7 @@ class ApiService {
       'content_type': contentType.name,
       'tags': tags,
       if (thumbnailUrl != null) 'thumbnail_url': thumbnailUrl,
+      if (content != null) 'content': content,
     });
     return Item.fromJson(json);
   }
