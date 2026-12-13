@@ -62,7 +62,7 @@ Measured on December 13, 2026 ([full output](results/chunking.json)): PostgreSQL
 
 ### What this shows, and what it does not
 
-- Making the article body searchable by meaning helped on this set: the right document ranked first for 32 of 32 queries at 500 and 1000 characters, against 25 of 32 with full-text search over the same body.
+- Making the article body searchable by meaning helped on this set: the right document ranked first for 32 of 32 queries at 500 and 1000 characters, against 25 of 32 for hybrid search with embeddings on title and summary only and keywords over the body.
 - It does **not** pick a chunk size. The three sizes differ by one query at most, and the item metrics are at their ceiling.
 - It does **not** show that chunking beats a single embedding per article. That control and the no-overlap setting are in the script but not measured: the free embedding quota (1,000 requests per day) ran out.
 - The set is small and easy to overfit: the labels and queries were written by an AI assistant while reading the documents, and READMEs have unusually clean headings. Treat the numbers as a check of the pipeline, not as accuracy on real saved articles.
@@ -79,6 +79,6 @@ uv run python scripts/compare_chunking.py --output ../examples/results/chunking.
 
 Each chunk counts as one embedding request. A 10,000-character article costs about 15 at the default size, and the largest stored article about 115 or more (the hard cap is 200 chunks). Saving long articles can use up a free-tier day quickly.
 
-## Known issue found while testing (not changed here)
+## Exact vector search on items
 
-The older `items.embedding` index is IVFFlat with 100 lists, created on an empty table. When PostgreSQL uses it with the default single probe, search can miss rows: forcing the index on 16 items returned 13. PostgreSQL chose an exact scan by itself on the small test table, so the figures above are unaffected.
+The older `items.embedding` index was IVFFlat with 100 lists, created on an empty table. When PostgreSQL used it with the default single probe, search could miss rows: forcing the index on 16 items returned 13. Migration 007 drops it, so vector search on items is exact, as it is on chunks. PostgreSQL chose an exact scan by itself on the small test table, so the figures above are unaffected.
