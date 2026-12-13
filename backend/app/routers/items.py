@@ -24,6 +24,7 @@ from app.services.ai_service import enrich_metadata
 from app.services.embedding_service import embedding_service
 from app.services.export_service import export_as_csv, export_as_json
 from app.services.import_service import parse_csv, parse_json
+from app.services.indexing_service import build_chunks
 from app.services.metadata_extractor import extract_metadata
 from app.services.search_service import hybrid_search
 
@@ -62,7 +63,8 @@ async def create_item(
 ):
     repo = ItemRepository(db)
     emb = await embedding_service.encode_for_item(body.title, body.summary)
-    return await repo.create(body, embedding=emb, user_id=current_user.id)
+    chunks = await build_chunks(body.title, body.content)
+    return await repo.create(body, embedding=emb, user_id=current_user.id, chunks=chunks)
 
 
 @router.get("", response_model=PaginatedItemsResponse)
@@ -159,7 +161,8 @@ async def import_items(
 
         try:
             emb = await embedding_service.encode_for_item(item_data.title, item_data.summary)
-            await repo.create(item_data, embedding=emb, user_id=current_user.id)
+            chunks = await build_chunks(item_data.title, item_data.content)
+            await repo.create(item_data, embedding=emb, user_id=current_user.id, chunks=chunks)
             imported += 1
         except Exception as e:
             errors.append(f"Failed to save '{item_data.url}': {e}")
@@ -209,7 +212,13 @@ async def update_item(
     if body.title or body.summary is not None:
         new_embedding = await embedding_service.encode_for_item(new_title, new_summary)
 
+    title_changed = bool(body.title) and body.title != existing.title
+    content = existing.content
     item = await repo.update(item_id, body, user_id=current_user.id, embedding=new_embedding)
+    # Chunk embeddings include the title, so a rename makes them stale.
+    if title_changed and content:
+        if chunks := await build_chunks(new_title, content):
+            await repo.replace_chunks(item_id, current_user.id, chunks)
     return ItemResponse.model_validate(item)
 
 

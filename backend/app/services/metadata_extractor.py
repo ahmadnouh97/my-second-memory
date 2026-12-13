@@ -15,6 +15,9 @@ FACEBOOK_DOMAINS = {"facebook.com", "www.facebook.com", "fb.com", "m.facebook.co
 TIKTOK_DOMAINS = {"tiktok.com", "www.tiktok.com", "vm.tiktok.com", "vt.tiktok.com"}
 REDDIT_DOMAINS = {"reddit.com", "www.reddit.com", "old.reddit.com", "new.reddit.com"}
 
+# Cap on stored article text; PostgreSQL also limits a tsvector to 1 MB.
+MAX_CONTENT_CHARS = 100_000
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -227,6 +230,19 @@ def _extract_opengraph(url: str, content_type: str = "other") -> RawMetadata:
             raw_title=title,
             description=description,
             thumbnail_url=thumbnail,
+            # Only general web pages are treated as articles.
+            content=extract_article_body(response.text, url) if content_type == "other" else None,
         )
     except Exception as exc:
         return RawMetadata(url=url, content_type=content_type, extra={"error": str(exc)})
+
+
+def extract_article_body(html: str, url: str) -> str | None:
+    """Main text of a page as markdown, so headings and paragraphs survive."""
+    try:
+        body = trafilatura.extract(
+            html, url=url, output_format="markdown", include_comments=False, include_tables=True,
+        )
+    except Exception:
+        return None  # the preview still works from title and description
+    return body[:MAX_CONTENT_CHARS] if body else None

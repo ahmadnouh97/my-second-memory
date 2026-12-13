@@ -21,6 +21,7 @@ Search across a synthetic eight-note library. [Watch the 48-second demo video](e
 - **Import / Export**: Export your entire collection to JSON or CSV; import from JSON or CSV with duplicate skipping
 - **Android share intent**: Share directly from any Android app
 - **Hybrid search**: Semantic (vector) + full-text search combined with RRF
+- **Article passages**: Web articles are chunked and embedded, so a detail deep in a page can find it
 - **Filter**: By tags and content type; the list API also supports dates
 - **AI assistant**: Ask natural language questions and receive clickable cards resolved from authorized tool results
 - **Resilient retrieval**: Fall back to keyword results when the embedding provider is unavailable
@@ -139,7 +140,7 @@ flutter build apk --release
 
 ## Current scope
 
-Extraction is based on public metadata/descriptions; videos are not transcribed and article bodies are not currently indexed by the save UI. Chat answers use saved metadata and summaries, so item cards are references rather than passage-level evidence. English full-text analysis complements multilingual embeddings. Search can degrade to lexical retrieval, but startup and saving still depend on the embedding provider.
+For general web pages the article text is saved, split into chunks and searched ([chunking design](examples/CHUNKING.md)). Other sources rely on public metadata/descriptions, and videos are not transcribed. Chat answers use saved metadata and summaries, so item cards are references rather than passage-level evidence. English full-text analysis complements multilingual embeddings. Search can degrade to lexical retrieval, but startup and saving still depend on the embedding provider.
 
 This is a personal deployment, not an unrestricted public URL-fetching service. The extraction and image-proxy endpoints need outbound-network restrictions before public untrusted access. See [DEPLOYMENT.md](DEPLOYMENT.md) for hosting details.
 

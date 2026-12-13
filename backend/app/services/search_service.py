@@ -14,6 +14,17 @@ RRF_K = 60
 logger = logging.getLogger(__name__)
 
 
+def _best_per_item(*result_lists: list[tuple[Item, float]]) -> list[tuple[Item, float]]:
+    """Merge cosine-similarity lists, keeping each item's highest score."""
+    best: dict[str, tuple[Item, float]] = {}
+    for results in result_lists:
+        for item, score in results:
+            key = str(item.id)
+            if key not in best or score > best[key][1]:
+                best[key] = (item, score)
+    return sorted(best.values(), key=lambda pair: pair[1], reverse=True)
+
+
 async def hybrid_search(
     repo: ItemRepository,
     query: str,
@@ -25,6 +36,10 @@ async def hybrid_search(
     """
     Combines vector search and full-text search using Reciprocal Rank Fusion (RRF).
     Score = 1/(RRF_K + rank_vector) + 1/(RRF_K + rank_fts)
+
+    An item's vector score is its best match among the item embedding (title and
+    summary) and its article chunks, so long articles get one vote, not many.
+    Full text needs no chunk query: items.fts_vector already covers the body.
     """
     filters = {"user_id": user_id, "tags": tags, "content_type": content_type}
     # Keep lexical search available when the embedding provider is unavailable.
@@ -36,7 +51,10 @@ async def hybrid_search(
         logger.warning("Search using lexical fallback: %s", type(exc).__name__)
         return [item for item, _ in fts_results[:limit]]
 
-    vector_results = await repo.vector_search(query_embedding, limit=limit * 2, **filters)
+    vector_results = _best_per_item(
+        await repo.vector_search(query_embedding, limit=limit * 2, **filters),
+        await repo.chunk_vector_search(query_embedding, limit=limit * 2, **filters),
+    )[:limit * 2]
 
     vector_ranks: dict[str, int] = {str(item.id): rank for rank, (item, _) in enumerate(vector_results, 1)}
     fts_ranks: dict[str, int] = {str(item.id): rank for rank, (item, _) in enumerate(fts_results, 1)}

@@ -28,6 +28,7 @@ def test_rrf_rewards_agreement_and_deduplicates(encode):
     repo = SimpleNamespace(
         vector_search=AsyncMock(return_value=[(a, 0.99), (shared, 0.7)]),
         fulltext_search=AsyncMock(return_value=[(b, 50), (shared, 2)]),
+        chunk_vector_search=AsyncMock(return_value=[]),
     )
     results = asyncio.run(search_service.hybrid_search(repo, "query", uuid.uuid4()))
     assert [i.id for i in results] == ["shared", "a", "b"]
@@ -40,7 +41,9 @@ def test_filters_are_applied_before_candidate_limit(encode):
         filtered = [i for i in rows if i.content_type == content_type and set(i.tags) & set(tags)]
         return [(i, 1.0) for i in filtered[:limit]]
 
-    repo = SimpleNamespace(vector_search=retrieve, fulltext_search=retrieve)
+    repo = SimpleNamespace(
+        vector_search=retrieve, fulltext_search=retrieve, chunk_vector_search=retrieve,
+    )
     result = asyncio.run(search_service.hybrid_search(
         repo, "query", uuid.uuid4(), tags=["ai"], content_type="other", limit=2,
     ))
@@ -81,11 +84,32 @@ def test_empty_library(encode):
     repo = SimpleNamespace(
         vector_search=AsyncMock(return_value=[]),
         fulltext_search=AsyncMock(return_value=[]),
+        chunk_vector_search=AsyncMock(return_value=[]),
     )
     assert asyncio.run(search_service.hybrid_search(repo, "query", uuid.uuid4())) == []
 
 
-@pytest.mark.parametrize("method,query", [("vector_search", [0.1, 0.2]), ("fulltext_search", "AI")])
+def test_chunk_match_lifts_an_article_once(encode):
+    short, article = item("short"), item("article")
+    repo = SimpleNamespace(
+        vector_search=AsyncMock(return_value=[(short, 0.7), (article, 0.5)]),
+        # A strong passage beats the short bookmark; the article must not appear twice.
+        chunk_vector_search=AsyncMock(return_value=[(article, 0.8)]),
+        fulltext_search=AsyncMock(return_value=[]),
+    )
+    results = asyncio.run(search_service.hybrid_search(repo, "query", uuid.uuid4()))
+    assert [i.id for i in results] == ["article", "short"]
+
+
+def test_weaker_chunk_does_not_lower_an_item(encode):
+    a, b = item("a"), item("b")
+    merged = search_service._best_per_item([(a, 0.9), (b, 0.6)], [(a, 0.1), (b, 0.7)])
+    assert [(i.id, score) for i, score in merged] == [("a", 0.9), ("b", 0.7)]
+
+
+@pytest.mark.parametrize("method,query", [
+    ("vector_search", [0.1, 0.2]), ("chunk_vector_search", [0.1, 0.2]), ("fulltext_search", "AI"),
+])
 def test_repository_query_contains_ownership_and_filters(method, query):
     # Inspect the SQL actually submitted by the repository, including bound values.
     db = SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(all=lambda: [])))

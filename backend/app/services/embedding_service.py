@@ -10,6 +10,7 @@ from app.errors import RateLimitError
 
 EMBEDDING_MODEL = "gemini-embedding-001"
 EMBEDDING_DIM = 768
+EMBEDDING_BATCH = 100  # provider maximum per request
 
 
 class EmbeddingService:
@@ -63,6 +64,27 @@ class EmbeddingService:
                 raise
             raise RateLimitError(service="embedding", message="Embedding provider rate limit exceeded") from e
         return result.embeddings[0].values
+
+    async def encode_documents(self, texts: list[str]) -> list[list[float]]:
+        """Encode many passages for storage, in provider-sized batches."""
+        vectors: list[list[float]] = []
+        for start in range(0, len(texts), EMBEDDING_BATCH):
+            try:
+                result = await asyncio.to_thread(
+                    self._client.models.embed_content,
+                    model=EMBEDDING_MODEL,
+                    contents=texts[start:start + EMBEDDING_BATCH],
+                    config=types.EmbedContentConfig(
+                        task_type="RETRIEVAL_DOCUMENT",
+                        output_dimensionality=EMBEDDING_DIM,
+                    ),
+                )
+            except (gexc.ResourceExhausted, genai_errors.ClientError) as e:
+                if isinstance(e, genai_errors.ClientError) and getattr(e, "code", None) != 429:
+                    raise
+                raise RateLimitError(service="embedding", message="Embedding provider rate limit exceeded") from e
+            vectors.extend(embedding.values for embedding in result.embeddings)
+        return vectors
 
 
 embedding_service = EmbeddingService()

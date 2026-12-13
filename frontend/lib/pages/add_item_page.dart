@@ -102,6 +102,7 @@ class _AddItemPageState extends ConsumerState<AddItemPage> {
         contentType: _preview!.contentType,
         tags: _tags,
         thumbnailUrl: _preview!.thumbnailUrl,
+        content: _preview!.content,
       );
       // Reload home list and pop
       await ref.read(itemsProvider.notifier).loadInitial();

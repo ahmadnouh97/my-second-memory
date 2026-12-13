@@ -1,7 +1,9 @@
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, HttpUrl
+from pydantic import BaseModel, HttpUrl, field_validator
+
+from app.services.metadata_extractor import MAX_CONTENT_CHARS
 
 
 class ItemBase(BaseModel):
@@ -16,6 +18,11 @@ class ItemBase(BaseModel):
 class ItemCreate(ItemBase):
     content: str | None = None
     source_meta: dict | None = None
+
+    @field_validator("content")
+    @classmethod
+    def cap_content(cls, value: str | None) -> str | None:
+        return value[:MAX_CONTENT_CHARS] if value else value
 
 
 class ItemUpdate(BaseModel):
