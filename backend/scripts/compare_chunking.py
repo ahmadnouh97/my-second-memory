@@ -28,6 +28,7 @@ from app.config import settings  # noqa: E402
 from app.database import AsyncSessionLocal, engine  # noqa: E402
 from app.errors import RateLimitError  # noqa: E402
 from app.models.item import Item  # noqa: E402
+from app.models.item_chunk import ItemChunk  # noqa: E402
 from app.models.user import User  # noqa: E402
 from app.repositories.item_repository import ItemRepository  # noqa: E402
 from app.schemas.item import ItemCreate  # noqa: E402
@@ -37,10 +38,13 @@ from app.services.search_service import hybrid_search  # noqa: E402
 from scripts.evaluate_search import score  # noqa: E402
 
 KS = (1, 3, 5)
-# (name, store article text?, chunk size, overlap). Size None means no chunks.
+# (name, store article text?, chunk size, overlap). Size None means no chunks;
+# WHOLE means a single vector for the article, the control for chunking itself.
+WHOLE = 0
 CONFIGS = [
     ("title+summary only (before)", False, None, None),
     ("full text, no chunks", True, None, None),
+    ("one vector per article", True, WHOLE, 0),
     ("chunks 500/75", True, 500, 75),
     ("chunks 1000/150", True, 1000, 150),
     ("chunks 2000/300", True, 2000, 300),
@@ -125,7 +129,13 @@ async def run_config(db, user_id, documents, queries, store_content, size, overl
         )
         embedding = await embeddings.embedding_service.encode_for_item(data.title, data.summary)
         chunks = []
-        if size:
+        if size == WHOLE:
+            # The model reads about 2,048 tokens and silently drops the rest.
+            text = f"{name}\n\n{data.content}"
+            vector = (await embeddings.embedding_service.encode_documents([text]))[0]
+            chunks = [ItemChunk(chunk_index=0, content=data.content, embedding=vector)]
+            chunk_count += 1
+        elif size:
             settings.chunk_size, settings.chunk_overlap = size, overlap
             chunks = await build_chunks(data.title, data.content)
             if chunks is None:
@@ -142,7 +152,7 @@ async def run_config(db, user_id, documents, queries, store_content, size, overl
         for k in KS:
             row[f"recall@{k}"] = score(ranked, relevant, k)["recall"]
         row["reciprocal_rank@5"] = score(ranked, relevant, 5)["reciprocal_rank"]
-        if size:
+        if size:  # not meaningful when one "passage" is the whole article
             row["passage_hit@5"] = await passage_hit(db, user_id, documents, case)
         rows.append(row)
 
@@ -156,8 +166,6 @@ async def run_config(db, user_id, documents, queries, store_content, size, overl
 
 async def passage_hit(db, user_id, documents, case):
     """Is the answering text among the 5 nearest chunks of the whole library?"""
-    from app.models.item_chunk import ItemChunk
-
     vector = await embeddings.embedding_service.encode(case["query"])
     result = await db.execute(
         select(Item.title, ItemChunk.content)
@@ -175,6 +183,8 @@ async def main():
     parser.add_argument("--dataset", type=Path, default=ROOT / "examples/chunking-eval.json")
     parser.add_argument("--cache", type=Path, default=ROOT / "temp/embedding-cache.json")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--configs", nargs="+", choices=[c[0] for c in CONFIGS],
+                        help="run only these; the output file then holds only these")
     args = parser.parse_args()
     if "eval" not in (engine.url.database or ""):
         raise SystemExit("Refusing to run: DATABASE_URL must name a throwaway database containing 'eval'")
@@ -197,6 +207,8 @@ async def main():
             db.add(user)
             await db.commit()
         for name, store_content, size, overlap in CONFIGS:
+            if args.configs and name not in args.configs:
+                continue
             result = await run_config(db, user.id, documents, dataset["queries"], store_content, size, overlap)
             report["configs"][name] = result
             print(f"{name:30}", {k: v for k, v in result.items() if k != "queries"}, flush=True)

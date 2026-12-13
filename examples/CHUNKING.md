@@ -50,4 +50,35 @@ uv run python scripts/compare_chunking.py --output ../examples/results/chunking.
 
 ## Results
 
-Not measured yet. The comparison needs a PostgreSQL database with pgvector.
+Measured on December 13, 2026 ([full output](results/chunking.json)): PostgreSQL 16 with pgvector, real `gemini-embedding-001` requests, 32 queries over 16 documents (about 182,000 characters).
+
+| Setting | Chunks | Recall@1 | Recall@3 | Recall@5 | MRR@5 | passage_hit@5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Title and summary only (before) | 0 | 0.750 | 0.844 | 0.969 | 0.823 | n/a |
+| Full text saved, no chunks | 0 | 0.781 | 0.875 | 0.969 | 0.846 | n/a |
+| Chunks 500, overlap 75 | 567 | 1.000 | 1.000 | 1.000 | 1.000 | 0.969 |
+| Chunks 1000, overlap 150 | 306 | 1.000 | 1.000 | 1.000 | 1.000 | 0.938 |
+| Chunks 2000, overlap 300 | 182 | 0.969 | 1.000 | 1.000 | 0.979 | 0.938 |
+
+### What this shows, and what it does not
+
+- Making the article body searchable by meaning helped on this set: the right document ranked first for 32 of 32 queries at 500 and 1000 characters, against 25 of 32 with full-text search over the same body.
+- It does **not** pick a chunk size. The three sizes differ by one query at most, and the item metrics are at their ceiling.
+- It does **not** show that chunking beats a single embedding per article. That control and the no-overlap setting are in the script but not measured: the free embedding quota (1,000 requests per day) ran out.
+- The set is small and easy to overfit: the labels and queries were written by an AI assistant while reading the documents, and READMEs have unusually clean headings. Treat the numbers as a check of the pipeline, not as accuracy on real saved articles.
+
+The default stays at 1000/150: it matched 500 on the item metrics with about half as many embeddings, which matters under a daily quota.
+
+To run the two missing settings (cached vectors are reused):
+
+```bash
+uv run python scripts/compare_chunking.py --output ../examples/results/chunking.json
+```
+
+## Quota
+
+Each chunk counts as one embedding request. A 10,000-character article costs about 15 at the default size, and the largest stored article about 115 or more (the hard cap is 200 chunks). Saving long articles can use up a free-tier day quickly.
+
+## Known issue found while testing (not changed here)
+
+The older `items.embedding` index is IVFFlat with 100 lists, created on an empty table. When PostgreSQL uses it with the default single probe, search can miss rows: forcing the index on 16 items returned 13. PostgreSQL chose an exact scan by itself on the small test table, so the figures above are unaffected.

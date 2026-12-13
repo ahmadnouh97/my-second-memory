@@ -1,0 +1,2457 @@
+{
+  "timestamp": "2026-12-13T18:56:58.550627+00:00",
+  "embedding_model": "gemini-embedding-001",
+  "documents": {
+    "python-dotenv": {
+      "version": "1.2.2",
+      "chars": 12000
+    },
+    "email-validator": {
+      "version": "2.3.0",
+      "chars": 12000
+    },
+    "fastapi": {
+      "version": "0.115.6",
+      "chars": 12000
+    },
+    "dataclasses-json": {
+      "version": "0.6.7",
+      "chars": 12000
+    },
+    "httpcore": {
+      "version": "1.0.9",
+      "chars": 12000
+    },
+    "courlan": {
+      "version": "1.3.2",
+      "chars": 12000
+    },
+    "groq": {
+      "version": "0.37.1",
+      "chars": 12000
+    },
+    "langgraph": {
+      "version": "0.2.60",
+      "chars": 12000
+    },
+    "pgvector": {
+      "version": "0.3.6",
+      "chars": 12000
+    },
+    "httpx-sse": {
+      "version": "0.4.3",
+      "chars": 8860
+    },
+    "orjson": {
+      "version": "3.11.7",
+      "chars": 12000
+    },
+    "charset-normalizer": {
+      "version": "3.4.6",
+      "chars": 12000
+    },
+    "trafilatura": {
+      "version": "2.0.0",
+      "chars": 9647
+    },
+    "google-genai": {
+      "version": "1.68.0",
+      "chars": 12000
+    },
+    "htmldate": {
+      "version": "1.9.4",
+      "chars": 7193
+    },
+    "annotated-types": {
+      "version": "0.7.0",
+      "chars": 12000
+    }
+  },
+  "query_count": 32,
+  "configs": {
+    "title+summary only (before)": {
+      "chunks": 0,
+      "recall@1": 0.75,
+      "recall@3": 0.844,
+      "recall@5": 0.969,
+      "mrr@5": 0.823,
+      "queries": [
+        {
+          "id": "env-disable",
+          "top": [
+            "python-dotenv",
+            "email-validator",
+            "groq",
+            "fastapi",
+            "charset-normalizer"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "env-no-mutate",
+          "top": [
+            "python-dotenv",
+            "dataclasses-json",
+            "trafilatura",
+            "groq",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "env-precedence",
+          "top": [
+            "python-dotenv",
+            "fastapi",
+            "langgraph",
+            "groq",
+            "httpcore"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "env-bare-key",
+          "top": [
+            "python-dotenv",
+            "groq",
+            "httpcore",
+            "email-validator",
+            "dataclasses-json"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "email-login",
+          "top": [
+            "email-validator",
+            "courlan",
+            "httpcore",
+            "htmldate",
+            "annotated-types"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "email-timeout",
+          "top": [
+            "httpcore",
+            "email-validator",
+            "annotated-types",
+            "fastapi",
+            "htmldate"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.5
+        },
+        {
+          "id": "email-test-domains",
+          "top": [
+            "email-validator",
+            "annotated-types",
+            "dataclasses-json",
+            "httpcore",
+            "google-genai"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "email-store",
+          "top": [
+            "email-validator",
+            "htmldate",
+            "dataclasses-json",
+            "courlan",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "api-cli-sibling",
+          "top": [
+            "langgraph",
+            "trafilatura",
+            "httpcore",
+            "fastapi",
+            "charset-normalizer"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.25
+        },
+        {
+          "id": "api-foundations",
+          "top": [
+            "fastapi",
+            "httpcore",
+            "trafilatura",
+            "langgraph",
+            "groq"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "dc-unknown-fields",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "annotated-types",
+            "email-validator",
+            "groq"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "dc-optional",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "groq",
+            "annotated-types",
+            "google-genai"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "dc-datetime",
+          "top": [
+            "orjson",
+            "htmldate",
+            "pgvector",
+            "groq",
+            "annotated-types"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "reciprocal_rank@5": 0.0
+        },
+        {
+          "id": "dc-rename",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "fastapi",
+            "google-genai",
+            "groq"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "hc-redirects",
+          "top": [
+            "httpcore",
+            "httpx-sse",
+            "fastapi",
+            "groq",
+            "courlan"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "hc-pin",
+          "top": [
+            "httpcore",
+            "pgvector",
+            "groq",
+            "httpx-sse",
+            "annotated-types"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "hc-async-optional",
+          "top": [
+            "httpx-sse",
+            "httpcore",
+            "fastapi",
+            "orjson",
+            "pgvector"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.5
+        },
+        {
+          "id": "url-tracking",
+          "top": [
+            "courlan",
+            "htmldate",
+            "trafilatura",
+            "groq",
+            "httpcore"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "url-sample",
+          "top": [
+            "courlan",
+            "trafilatura",
+            "email-validator",
+            "htmldate",
+            "langgraph"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "url-robots-delay",
+          "top": [
+            "courlan",
+            "htmldate",
+            "httpcore",
+            "trafilatura",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "url-cache-reset",
+          "top": [
+            "courlan",
+            "htmldate",
+            "httpcore",
+            "groq",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "llm-retries",
+          "top": [
+            "httpcore",
+            "google-genai",
+            "fastapi",
+            "groq",
+            "email-validator"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.25
+        },
+        {
+          "id": "llm-timeout",
+          "top": [
+            "google-genai",
+            "httpcore",
+            "langgraph",
+            "groq",
+            "httpx-sse"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.25
+        },
+        {
+          "id": "llm-null",
+          "top": [
+            "httpcore",
+            "fastapi",
+            "groq",
+            "dataclasses-json",
+            "orjson"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.3333333333333333
+        },
+        {
+          "id": "llm-log",
+          "top": [
+            "google-genai",
+            "pgvector",
+            "python-dotenv",
+            "groq",
+            "httpcore"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.25
+        },
+        {
+          "id": "graph-memory",
+          "top": [
+            "langgraph",
+            "google-genai",
+            "courlan",
+            "httpcore",
+            "trafilatura"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "graph-double-text",
+          "top": [
+            "langgraph",
+            "google-genai",
+            "fastapi",
+            "email-validator",
+            "httpx-sse"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "vec-distances",
+          "top": [
+            "pgvector",
+            "groq",
+            "google-genai",
+            "courlan",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "vec-pool",
+          "top": [
+            "pgvector",
+            "httpcore",
+            "httpx-sse",
+            "orjson",
+            "annotated-types"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "sse-reconnect",
+          "top": [
+            "httpx-sse",
+            "httpcore",
+            "langgraph",
+            "google-genai",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "sse-content-type",
+          "top": [
+            "httpx-sse",
+            "httpcore",
+            "google-genai",
+            "groq",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "sse-test-app",
+          "top": [
+            "httpx-sse",
+            "httpcore",
+            "fastapi",
+            "google-genai",
+            "langgraph"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        }
+      ]
+    },
+    "full text, no chunks": {
+      "chunks": 0,
+      "recall@1": 0.781,
+      "recall@3": 0.875,
+      "recall@5": 0.969,
+      "mrr@5": 0.846,
+      "queries": [
+        {
+          "id": "env-disable",
+          "top": [
+            "python-dotenv",
+            "email-validator",
+            "groq",
+            "fastapi",
+            "charset-normalizer"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "env-no-mutate",
+          "top": [
+            "python-dotenv",
+            "dataclasses-json",
+            "trafilatura",
+            "groq",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "env-precedence",
+          "top": [
+            "python-dotenv",
+            "fastapi",
+            "langgraph",
+            "groq",
+            "httpcore"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "env-bare-key",
+          "top": [
+            "python-dotenv",
+            "groq",
+            "httpcore",
+            "email-validator",
+            "dataclasses-json"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "email-login",
+          "top": [
+            "email-validator",
+            "courlan",
+            "httpcore",
+            "htmldate",
+            "annotated-types"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "email-timeout",
+          "top": [
+            "httpcore",
+            "email-validator",
+            "annotated-types",
+            "fastapi",
+            "htmldate"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.5
+        },
+        {
+          "id": "email-test-domains",
+          "top": [
+            "email-validator",
+            "annotated-types",
+            "dataclasses-json",
+            "httpcore",
+            "google-genai"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "email-store",
+          "top": [
+            "email-validator",
+            "htmldate",
+            "dataclasses-json",
+            "courlan",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "api-cli-sibling",
+          "top": [
+            "langgraph",
+            "trafilatura",
+            "httpcore",
+            "fastapi",
+            "charset-normalizer"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.25
+        },
+        {
+          "id": "api-foundations",
+          "top": [
+            "fastapi",
+            "httpcore",
+            "trafilatura",
+            "langgraph",
+            "groq"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "dc-unknown-fields",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "annotated-types",
+            "email-validator",
+            "groq"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "dc-optional",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "groq",
+            "annotated-types",
+            "google-genai"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "dc-datetime",
+          "top": [
+            "orjson",
+            "htmldate",
+            "pgvector",
+            "groq",
+            "annotated-types"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "reciprocal_rank@5": 0.0
+        },
+        {
+          "id": "dc-rename",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "fastapi",
+            "google-genai",
+            "groq"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "hc-redirects",
+          "top": [
+            "httpcore",
+            "httpx-sse",
+            "fastapi",
+            "groq",
+            "courlan"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "hc-pin",
+          "top": [
+            "httpcore",
+            "pgvector",
+            "groq",
+            "httpx-sse",
+            "annotated-types"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "hc-async-optional",
+          "top": [
+            "httpx-sse",
+            "httpcore",
+            "fastapi",
+            "orjson",
+            "pgvector"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.5
+        },
+        {
+          "id": "url-tracking",
+          "top": [
+            "courlan",
+            "htmldate",
+            "trafilatura",
+            "groq",
+            "httpcore"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "url-sample",
+          "top": [
+            "courlan",
+            "trafilatura",
+            "email-validator",
+            "htmldate",
+            "langgraph"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "url-robots-delay",
+          "top": [
+            "courlan",
+            "htmldate",
+            "httpcore",
+            "trafilatura",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "url-cache-reset",
+          "top": [
+            "courlan",
+            "htmldate",
+            "httpcore",
+            "groq",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "llm-retries",
+          "top": [
+            "httpcore",
+            "google-genai",
+            "fastapi",
+            "groq",
+            "email-validator"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.25
+        },
+        {
+          "id": "llm-timeout",
+          "top": [
+            "groq",
+            "google-genai",
+            "httpcore",
+            "langgraph",
+            "httpx-sse"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "llm-null",
+          "top": [
+            "httpcore",
+            "fastapi",
+            "groq",
+            "dataclasses-json",
+            "orjson"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.3333333333333333
+        },
+        {
+          "id": "llm-log",
+          "top": [
+            "google-genai",
+            "pgvector",
+            "python-dotenv",
+            "groq",
+            "httpcore"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.25
+        },
+        {
+          "id": "graph-memory",
+          "top": [
+            "langgraph",
+            "google-genai",
+            "courlan",
+            "httpcore",
+            "trafilatura"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "graph-double-text",
+          "top": [
+            "langgraph",
+            "google-genai",
+            "fastapi",
+            "email-validator",
+            "httpx-sse"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "vec-distances",
+          "top": [
+            "pgvector",
+            "groq",
+            "google-genai",
+            "courlan",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "vec-pool",
+          "top": [
+            "pgvector",
+            "httpcore",
+            "httpx-sse",
+            "orjson",
+            "annotated-types"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "sse-reconnect",
+          "top": [
+            "httpx-sse",
+            "httpcore",
+            "langgraph",
+            "google-genai",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "sse-content-type",
+          "top": [
+            "httpx-sse",
+            "httpcore",
+            "google-genai",
+            "groq",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        },
+        {
+          "id": "sse-test-app",
+          "top": [
+            "httpx-sse",
+            "httpcore",
+            "fastapi",
+            "google-genai",
+            "langgraph"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0
+        }
+      ]
+    },
+    "chunks 500/75": {
+      "chunks": 567,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "passage_hit@5": 0.969,
+      "queries": [
+        {
+          "id": "env-disable",
+          "top": [
+            "python-dotenv",
+            "groq",
+            "charset-normalizer",
+            "google-genai",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "env-no-mutate",
+          "top": [
+            "python-dotenv",
+            "google-genai",
+            "dataclasses-json",
+            "groq",
+            "langgraph"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "env-precedence",
+          "top": [
+            "python-dotenv",
+            "charset-normalizer",
+            "google-genai",
+            "orjson",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "env-bare-key",
+          "top": [
+            "python-dotenv",
+            "groq",
+            "email-validator",
+            "dataclasses-json",
+            "annotated-types"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "email-login",
+          "top": [
+            "email-validator",
+            "courlan",
+            "httpcore",
+            "charset-normalizer",
+            "annotated-types"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "email-timeout",
+          "top": [
+            "email-validator",
+            "groq",
+            "courlan",
+            "httpcore",
+            "langgraph"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "email-test-domains",
+          "top": [
+            "email-validator",
+            "annotated-types",
+            "python-dotenv",
+            "fastapi",
+            "httpcore"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "email-store",
+          "top": [
+            "email-validator",
+            "charset-normalizer",
+            "trafilatura",
+            "courlan",
+            "htmldate"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "api-cli-sibling",
+          "top": [
+            "fastapi",
+            "charset-normalizer",
+            "langgraph",
+            "python-dotenv",
+            "pgvector"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "api-foundations",
+          "top": [
+            "fastapi",
+            "langgraph",
+            "trafilatura",
+            "httpcore",
+            "groq"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "dc-unknown-fields",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "groq",
+            "annotated-types",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "dc-optional",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "groq",
+            "python-dotenv",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "dc-datetime",
+          "top": [
+            "dataclasses-json",
+            "annotated-types",
+            "orjson",
+            "python-dotenv",
+            "htmldate"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "dc-rename",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "annotated-types",
+            "httpx-sse",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "hc-redirects",
+          "top": [
+            "httpcore",
+            "groq",
+            "httpx-sse",
+            "charset-normalizer",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "hc-pin",
+          "top": [
+            "httpcore",
+            "orjson",
+            "pgvector",
+            "httpx-sse",
+            "htmldate"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "hc-async-optional",
+          "top": [
+            "httpcore",
+            "httpx-sse",
+            "orjson",
+            "google-genai",
+            "groq"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "url-tracking",
+          "top": [
+            "courlan",
+            "charset-normalizer",
+            "htmldate",
+            "groq",
+            "trafilatura"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "url-sample",
+          "top": [
+            "courlan",
+            "trafilatura",
+            "email-validator",
+            "langgraph",
+            "htmldate"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "url-robots-delay",
+          "top": [
+            "courlan",
+            "htmldate",
+            "groq",
+            "httpcore",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "url-cache-reset",
+          "top": [
+            "courlan",
+            "httpcore",
+            "email-validator",
+            "htmldate",
+            "charset-normalizer"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "llm-retries",
+          "top": [
+            "groq",
+            "httpx-sse",
+            "httpcore",
+            "courlan",
+            "google-genai"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "llm-timeout",
+          "top": [
+            "groq",
+            "google-genai",
+            "langgraph",
+            "httpcore",
+            "courlan"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "llm-null",
+          "top": [
+            "groq",
+            "dataclasses-json",
+            "orjson",
+            "python-dotenv",
+            "httpcore"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "llm-log",
+          "top": [
+            "groq",
+            "google-genai",
+            "langgraph",
+            "httpcore",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "graph-memory",
+          "top": [
+            "langgraph",
+            "google-genai",
+            "groq",
+            "httpcore",
+            "courlan"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "graph-double-text",
+          "top": [
+            "langgraph",
+            "google-genai",
+            "groq",
+            "email-validator",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "vec-distances",
+          "top": [
+            "pgvector",
+            "groq",
+            "orjson",
+            "python-dotenv",
+            "courlan"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "vec-pool",
+          "top": [
+            "pgvector",
+            "groq",
+            "orjson",
+            "httpcore",
+            "httpx-sse"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "sse-reconnect",
+          "top": [
+            "httpx-sse",
+            "groq",
+            "httpcore",
+            "langgraph",
+            "google-genai"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "sse-content-type",
+          "top": [
+            "httpx-sse",
+            "groq",
+            "httpcore",
+            "email-validator",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 0.0
+        },
+        {
+          "id": "sse-test-app",
+          "top": [
+            "httpx-sse",
+            "groq",
+            "httpcore",
+            "fastapi",
+            "google-genai"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        }
+      ]
+    },
+    "chunks 1000/150": {
+      "chunks": 306,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "passage_hit@5": 0.938,
+      "queries": [
+        {
+          "id": "env-disable",
+          "top": [
+            "python-dotenv",
+            "groq",
+            "email-validator",
+            "fastapi",
+            "google-genai"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "env-no-mutate",
+          "top": [
+            "python-dotenv",
+            "google-genai",
+            "dataclasses-json",
+            "charset-normalizer",
+            "langgraph"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "env-precedence",
+          "top": [
+            "python-dotenv",
+            "email-validator",
+            "orjson",
+            "langgraph",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "env-bare-key",
+          "top": [
+            "python-dotenv",
+            "groq",
+            "dataclasses-json",
+            "email-validator",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "email-login",
+          "top": [
+            "email-validator",
+            "courlan",
+            "httpcore",
+            "htmldate",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "email-timeout",
+          "top": [
+            "email-validator",
+            "groq",
+            "courlan",
+            "httpcore",
+            "httpx-sse"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "email-test-domains",
+          "top": [
+            "email-validator",
+            "annotated-types",
+            "dataclasses-json",
+            "courlan",
+            "httpx-sse"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "email-store",
+          "top": [
+            "email-validator",
+            "courlan",
+            "charset-normalizer",
+            "htmldate",
+            "dataclasses-json"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "api-cli-sibling",
+          "top": [
+            "fastapi",
+            "langgraph",
+            "python-dotenv",
+            "charset-normalizer",
+            "trafilatura"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "api-foundations",
+          "top": [
+            "fastapi",
+            "langgraph",
+            "trafilatura",
+            "httpcore",
+            "htmldate"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "dc-unknown-fields",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "fastapi",
+            "groq",
+            "annotated-types"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "dc-optional",
+          "top": [
+            "dataclasses-json",
+            "groq",
+            "orjson",
+            "email-validator",
+            "annotated-types"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "dc-datetime",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "annotated-types",
+            "htmldate",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "dc-rename",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "annotated-types",
+            "python-dotenv",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "hc-redirects",
+          "top": [
+            "httpcore",
+            "groq",
+            "httpx-sse",
+            "orjson",
+            "courlan"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "hc-pin",
+          "top": [
+            "httpcore",
+            "orjson",
+            "google-genai",
+            "annotated-types",
+            "pgvector"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "hc-async-optional",
+          "top": [
+            "httpcore",
+            "orjson",
+            "httpx-sse",
+            "google-genai",
+            "groq"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "url-tracking",
+          "top": [
+            "courlan",
+            "htmldate",
+            "groq",
+            "trafilatura",
+            "charset-normalizer"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "url-sample",
+          "top": [
+            "courlan",
+            "email-validator",
+            "trafilatura",
+            "htmldate",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "url-robots-delay",
+          "top": [
+            "courlan",
+            "htmldate",
+            "httpcore",
+            "email-validator",
+            "groq"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "url-cache-reset",
+          "top": [
+            "courlan",
+            "orjson",
+            "htmldate",
+            "httpcore",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "llm-retries",
+          "top": [
+            "groq",
+            "httpx-sse",
+            "httpcore",
+            "google-genai",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "llm-timeout",
+          "top": [
+            "groq",
+            "google-genai",
+            "httpcore",
+            "langgraph",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "llm-null",
+          "top": [
+            "groq",
+            "dataclasses-json",
+            "orjson",
+            "python-dotenv",
+            "fastapi"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "llm-log",
+          "top": [
+            "groq",
+            "google-genai",
+            "langgraph",
+            "python-dotenv",
+            "httpcore"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "graph-memory",
+          "top": [
+            "langgraph",
+            "google-genai",
+            "courlan",
+            "groq",
+            "trafilatura"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "graph-double-text",
+          "top": [
+            "langgraph",
+            "email-validator",
+            "google-genai",
+            "groq",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 0.0
+        },
+        {
+          "id": "vec-distances",
+          "top": [
+            "pgvector",
+            "groq",
+            "orjson",
+            "annotated-types",
+            "courlan"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "vec-pool",
+          "top": [
+            "pgvector",
+            "groq",
+            "httpx-sse",
+            "httpcore",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "sse-reconnect",
+          "top": [
+            "httpx-sse",
+            "groq",
+            "langgraph",
+            "httpcore",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "sse-content-type",
+          "top": [
+            "httpx-sse",
+            "groq",
+            "courlan",
+            "httpcore",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 0.0
+        },
+        {
+          "id": "sse-test-app",
+          "top": [
+            "httpx-sse",
+            "groq",
+            "httpcore",
+            "fastapi",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        }
+      ]
+    },
+    "chunks 2000/300": {
+      "chunks": 182,
+      "recall@1": 0.969,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.979,
+      "passage_hit@5": 0.938,
+      "queries": [
+        {
+          "id": "env-disable",
+          "top": [
+            "python-dotenv",
+            "email-validator",
+            "groq",
+            "fastapi",
+            "google-genai"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "env-no-mutate",
+          "top": [
+            "python-dotenv",
+            "google-genai",
+            "dataclasses-json",
+            "fastapi",
+            "langgraph"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "env-precedence",
+          "top": [
+            "python-dotenv",
+            "dataclasses-json",
+            "langgraph",
+            "fastapi",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "env-bare-key",
+          "top": [
+            "python-dotenv",
+            "groq",
+            "dataclasses-json",
+            "email-validator",
+            "annotated-types"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "email-login",
+          "top": [
+            "email-validator",
+            "courlan",
+            "httpcore",
+            "htmldate",
+            "groq"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "email-timeout",
+          "top": [
+            "email-validator",
+            "groq",
+            "courlan",
+            "httpcore",
+            "httpx-sse"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "email-test-domains",
+          "top": [
+            "email-validator",
+            "annotated-types",
+            "groq",
+            "python-dotenv",
+            "dataclasses-json"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "email-store",
+          "top": [
+            "email-validator",
+            "courlan",
+            "htmldate",
+            "dataclasses-json",
+            "charset-normalizer"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "api-cli-sibling",
+          "top": [
+            "fastapi",
+            "langgraph",
+            "python-dotenv",
+            "trafilatura",
+            "httpcore"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "api-foundations",
+          "top": [
+            "fastapi",
+            "langgraph",
+            "trafilatura",
+            "httpcore",
+            "htmldate"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "dc-unknown-fields",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "groq",
+            "annotated-types",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "dc-optional",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "groq",
+            "email-validator",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "dc-datetime",
+          "top": [
+            "orjson",
+            "annotated-types",
+            "dataclasses-json",
+            "htmldate",
+            "python-dotenv"
+          ],
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 0.3333333333333333,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "dc-rename",
+          "top": [
+            "dataclasses-json",
+            "orjson",
+            "httpx-sse",
+            "annotated-types",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "hc-redirects",
+          "top": [
+            "httpcore",
+            "groq",
+            "httpx-sse",
+            "courlan",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "hc-pin",
+          "top": [
+            "httpcore",
+            "google-genai",
+            "orjson",
+            "annotated-types",
+            "pgvector"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "hc-async-optional",
+          "top": [
+            "httpcore",
+            "orjson",
+            "httpx-sse",
+            "google-genai",
+            "groq"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "url-tracking",
+          "top": [
+            "courlan",
+            "htmldate",
+            "groq",
+            "trafilatura",
+            "httpcore"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "url-sample",
+          "top": [
+            "courlan",
+            "trafilatura",
+            "email-validator",
+            "htmldate",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "url-robots-delay",
+          "top": [
+            "courlan",
+            "htmldate",
+            "httpcore",
+            "groq",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "url-cache-reset",
+          "top": [
+            "courlan",
+            "htmldate",
+            "httpcore",
+            "orjson",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "llm-retries",
+          "top": [
+            "groq",
+            "httpx-sse",
+            "httpcore",
+            "google-genai",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "llm-timeout",
+          "top": [
+            "groq",
+            "google-genai",
+            "httpcore",
+            "langgraph",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "llm-null",
+          "top": [
+            "groq",
+            "dataclasses-json",
+            "python-dotenv",
+            "annotated-types",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "llm-log",
+          "top": [
+            "groq",
+            "google-genai",
+            "python-dotenv",
+            "httpcore",
+            "langgraph"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "graph-memory",
+          "top": [
+            "langgraph",
+            "google-genai",
+            "courlan",
+            "groq",
+            "trafilatura"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "graph-double-text",
+          "top": [
+            "langgraph",
+            "google-genai",
+            "groq",
+            "python-dotenv",
+            "email-validator"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 0.0
+        },
+        {
+          "id": "vec-distances",
+          "top": [
+            "pgvector",
+            "groq",
+            "courlan",
+            "annotated-types",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "vec-pool",
+          "top": [
+            "pgvector",
+            "groq",
+            "httpcore",
+            "httpx-sse",
+            "orjson"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "sse-reconnect",
+          "top": [
+            "httpx-sse",
+            "groq",
+            "httpcore",
+            "langgraph",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        },
+        {
+          "id": "sse-content-type",
+          "top": [
+            "httpx-sse",
+            "groq",
+            "httpcore",
+            "python-dotenv",
+            "charset-normalizer"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 0.0
+        },
+        {
+          "id": "sse-test-app",
+          "top": [
+            "httpx-sse",
+            "groq",
+            "httpcore",
+            "fastapi",
+            "python-dotenv"
+          ],
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank@5": 1.0,
+          "passage_hit@5": 1.0
+        }
+      ]
+    }
+  }
+}
